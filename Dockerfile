@@ -14,4 +14,4 @@ COPY . /app
 
 EXPOSE 10000
 
-CMD ["bash", "-lc", "Xvfb :0 -screen 0 1280x800x24 & sleep 2; fluxbox & x11vnc -display :0 -forever -shared -nopw -rfbport 5900 & websockify --web=/usr/share/novnc 0.0.0.0:${PORT:-10000} localhost:5900 & python3 /app/bleach_zanpakuto_game-v5.py"]
+CMD ["bash", "-lc", "Xvfb :0 -screen 0 1280x800x24 & sleep 2; fluxbox & x11vnc -display :0 -forever -shared -passwd \"$VNC_PASSWORD\" -rfbport 5900 -listen 127.0.0.1 & websockify --web=/usr/share/novnc 0.0.0.0:${PORT:-10000} 127.0.0.1:5900 & python3 /app/bleach_zanpakuto_game-v5.py"]
